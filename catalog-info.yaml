@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trilitech/service-catalog/main/schema/catalog-info.schema.json
+# Service catalog entry (RFC-26061). Etherlink Faucet: a Next.js site on Vercel, deployed by
+# Vercel's Git integration from main (no GitHub Actions). Serves Etherlink Shadownet only.
+# faucet.etherlink.com is the site; shadownet.faucet.etherlink.com redirects to it.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  # Named as the Vercel project.
+  name: faucet-etherlink-shadownet
+  title: Etherlink Faucet
+  description: Web faucet that sends test XTZ on Etherlink Shadownet to developers.
+  annotations:
+    github.com/project-slug: etherlinkcom/faucet
+    tezos.com/slack-channel: "#app-blockchain-infrastructure"
+    # The faucet.etherlink.com uptime alert (gcp-alerts-infra) pages Internal Infra Monitoring.
+    pagerduty.com/service-id: PUI0Q6G # Internal Infra Monitoring
+    tezos.com/area: etherlink-partner-and-defi-services
+    # Tier 3: test funds only; if it is down, developers wait for test XTZ and nothing else breaks.
+    tezos.com/tier: "3"
+  links:
+    - type: runbook
+      title: Runbook (Infra Error Codes, INFRA-FAUCET-*)
+      url: https://app.notion.com/p/42fb402b7f6081b2b27ce39c0984ce59
+    # No dashboard yet.
+    - type: postmortems
+      title: Postmortems (Notion)
+      url: https://app.notion.com/p/42fb402b7f6081018c20c537b8e4a631?v=42fb402b7f6081c7a283000c0404f8ab
+    - type: alerts
+      title: GCP uptime alert (gcp-alerts-infra)
+      url: https://github.com/trilitech/gcp-alerts-infra
+    - type: alerts
+      title: BetterStack faucet balance monitor (InfraMonitor betterstack)
+      url: https://github.com/etherlinkcom/InfraMonitor/tree/master/betterstack
+    - type: ci
+      title: Vercel deployments
+      url: https://vercel.com/trili-tech/faucet-etherlink-shadownet/deployments
+spec:
+  type: website
+  lifecycle: production
+  owner: group:blockchain-infra
+  deployments:
+    - provider: vercel
+      environment: production
+      network: shadownet
+      account: trili-tech
+      region: global
+      runtime: serverless
+      console: https://vercel.com/trili-tech/faucet-etherlink-shadownet
